@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La rosca de Reyes virtual · Ann Gt 🌨️🌊</title>
+<meta name="description" content="Crea tu rosca de Reyes virtual, comparte tu enlace y tus amigos dejan mensajes escondidos en cada rebanada. El 6 de enero se parte la rosca y a quien le tocó el muñequito le toca cumplir un deseo escondido de la dueña.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <p class="marca">Ann Gt 🌨️🌊</p>
+  <h1>La rosca de Reyes virtual</h1>
+  <p class="lema">Crea tu rosca, comparte tu enlace y tus amigos dejan un mensaje escondido en cada rebanada. El día de Reyes se parte la rosca, se leen los mensajes y a quien le tocó el muñequito le toca cumplir un deseo escondido de la dueña.</p>
+  <p class="lema"><strong>El que se duerme, se pierde el chisme.</strong></p>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <p id="aviso-modo" class="aviso" hidden></p>
+  <div id="anuncios" class="solo-lector" aria-live="polite"></div>
+
+  <!-- Crear -->
+  <section id="vista-crear" aria-labelledby="titulo-crear">
+    <h2 id="titulo-crear">Crear mi rosca</h2>
+    <form id="form-crear" novalidate>
+      <div class="campo">
+        <label for="titulo">Nombre de tu rosca</label>
+        <input id="titulo" name="titulo" type="text" maxlength="60" required
+               placeholder="Ejemplo: La rosca de Ann Gt" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="duena">Tu nombre</label>
+        <input id="duena" name="duena" type="text" maxlength="40" required autocomplete="name">
+      </div>
+      <div class="campo">
+        <label for="deseo">Tu deseo escondido</label>
+        <textarea id="deseo" name="deseo" maxlength="200" rows="3" required
+                  placeholder="Ejemplo: que me cantes una canción completa"
+                  aria-describedby="ayuda-deseo"></textarea>
+        <p id="ayuda-deseo" class="ayuda">Máximo 200 letras. Nadie lo ve hasta que se parta la rosca. A quien le toque el muñequito le toca cumplir este deseo.</p>
+      </div>
+      <div class="campo">
+        <label for="rebanadas">Número de rebanadas</label>
+        <input id="rebanadas" name="rebanadas" type="number" min="4" max="30" value="12" required
+               aria-describedby="ayuda-rebanadas">
+        <p id="ayuda-rebanadas" class="ayuda">Una rebanada por amigo. Entre 4 y 30.</p>
+      </div>
+      <div class="campo">
+        <label for="fecha">Fecha en que se parte la rosca</label>
+        <input id="fecha" name="fecha" type="date" required aria-describedby="ayuda-fecha">
+        <p id="ayuda-fecha" class="ayuda">Por defecto el 6 de enero, Día de Reyes. Antes de esa fecha nadie puede leer los mensajes ni tu deseo, ni tú.</p>
+      </div>
+      <p id="error-crear" class="error" role="alert" hidden></p>
+      <button type="submit" class="principal">Crear mi rosca</button>
+    </form>
+
+    <div id="resultado-crear" hidden tabindex="-1">
+      <h3>¡Tu rosca ya está lista! 🎉</h3>
+      <p>Comparte este enlace con tus amigos para que dejen su mensaje:</p>
+      <div class="campo">
+        <label for="enlace-rosca">Enlace de tu rosca</label>
+        <input id="enlace-rosca" type="text" readonly>
+      </div>
+      <button type="button" id="copiar-enlace">Copiar enlace</button>
+      <button type="button" id="copiar-invitacion">Copiar texto para compartir</button>
+      <p>Esta es tu <strong>clave privada de dueña</strong>. Guárdala bien, se muestra una sola vez. Con ella ves quiénes van y puedes borrar mensajes feos:</p>
+      <div class="campo">
+        <label for="clave-duena">Tu clave privada de dueña</label>
+        <input id="clave-duena" type="text" readonly>
+      </div>
+      <button type="button" id="copiar-clave">Copiar mi clave</button>
+      <p><a id="ir-a-mi-rosca" href="#">Ver mi rosca</a></p>
+    </div>
+
+    <h2>¿Ya tienes una rosca?</h2>
+    <form id="form-abrir" novalidate>
+      <div class="campo">
+        <label for="codigo-abrir">Código de la rosca</label>
+        <input id="codigo-abrir" type="text" maxlength="12" autocomplete="off"
+               aria-describedby="ayuda-codigo">
+        <p id="ayuda-codigo" class="ayuda">Es el código que viene al final del enlace que te compartieron.</p>
+      </div>
+      <button type="submit">Abrir esa rosca</button>
+    </form>
+  </section>
+
+  <!-- Rosca -->
+  <section id="vista-rosca" aria-labelledby="titulo-rosca" hidden>
+    <p><a href="#/">Crear otra rosca</a></p>
+    <h2 id="titulo-rosca"></h2>
+    <p id="resumen-rosca"></p>
+    <div id="dibujo-rosca" aria-hidden="true"></div>
+    <h3 id="titulo-rebanadas">Rebanadas</h3>
+    <ul id="lista-rebanadas" class="rebanadas"></ul>
+
+    <div id="zona-apartar">
+      <h3>Dejar mi mensaje escondido</h3>
+      <form id="form-apartar" novalidate>
+        <div class="campo">
+          <label for="rebanada-elegida">Elige tu rebanada</label>
+          <select id="rebanada-elegida" required></select>
+        </div>
+        <div class="campo">
+          <label for="nombre-amigo">Tu nombre</label>
+          <input id="nombre-amigo" type="text" maxlength="40" required autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="mensaje-amigo">Tu mensaje escondido</label>
+          <textarea id="mensaje-amigo" maxlength="500" rows="4" required
+                    aria-describedby="ayuda-mensaje"></textarea>
+          <p id="ayuda-mensaje" class="ayuda">Máximo 500 letras. Nadie lo lee hasta que se parta la rosca. Y ojo: en una rebanada va escondido el muñequito. Si te toca, cumples el deseo escondido de la dueña.</p>
+        </div>
+        <p id="error-apartar" class="error" role="alert" hidden></p>
+        <button type="submit" class="principal">Esconder mi mensaje en esa rebanada</button>
+      </form>
+      <p id="confirmacion" class="confirmacion" role="status" hidden></p>
+    </div>
+
+    <div id="zona-abierta" hidden>
+      <h3>¡Ya se partió la rosca! 🎉</h3>
+      <p id="resultado-muneco"></p>
+      <ol id="mensajes-abiertos" class="mensajes"></ol>
+    </div>
+
+    <h3>Compartir esta rosca</h3>
+    <div class="campo">
+      <label for="enlace-compartir">Enlace para compartir</label>
+      <input id="enlace-compartir" type="text" readonly>
+    </div>
+    <button type="button" id="copiar-compartir">Copiar enlace</button>
+    <button type="button" id="copiar-texto-compartir">Copiar texto para compartir</button>
+
+    <h3>Zona de la dueña</h3>
+    <form id="form-duena" novalidate>
+      <div class="campo">
+        <label for="clave-panel">Tu clave privada de dueña</label>
+        <input id="clave-panel" type="text" autocomplete="off" aria-describedby="ayuda-panel">
+        <p id="ayuda-panel" class="ayuda">Con tu clave ves quiénes van y puedes borrar mensajes. Los mensajes y tu deseo se leen hasta la fecha de apertura, ni con clave antes.</p>
+      </div>
+      <p id="error-duena" class="error" role="alert" hidden></p>
+      <button type="submit">Entrar a mi panel</button>
+    </form>
+    <div id="panel-duena" hidden>
+      <p id="resumen-duena"></p>
+      <ul id="lista-duena" class="rebanadas"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>La rosca de Reyes virtual, de Ann Gt 🌨️🌊 · El que se duerme, se pierde el chisme.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
